@@ -1,0 +1,324 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Wasl Delivery Survey</title>
+<meta name="claude:search" content="A short bilingual Arabic and English survey for small sellers and delivery riders in Sudan about how Wasls are sent, tracked, proven delivered and paid for in cash. Respondents pick a role, answer about ten multiple-choice questions, then copy or send their answers. Also known as a delivery questionnaire or customer discovery form.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;600;700&family=IBM+Plex+Sans:wght@400;600&display=swap">
+<style>
+/* Layout: one narrow reading column; intro, role choice, question cards, then a result panel. */
+:root{
+  --bg:#f4f6f5; --surface:#ffffff; --fg:#14221d; --muted:#5a6b64; --line:#d5deda;
+  --accent:#0d6b57; --accent-fg:#ffffff; --accent-soft:#e0f0ea; --warn:#9a5b00;
+  --font-body:"IBM Plex Sans Arabic","IBM Plex Sans",system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#0f1815; --surface:#17231f; --fg:#e6efeb; --muted:#9bb0a8; --line:#2b3d37;
+    --accent:#4cc3a3; --accent-fg:#06211a; --accent-soft:#1d3a31; --warn:#e0a94a; color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0f1815; --surface:#17231f; --fg:#e6efeb; --muted:#9bb0a8; --line:#2b3d37;
+  --accent:#4cc3a3; --accent-fg:#06211a; --accent-soft:#1d3a31; --warn:#e0a94a; color-scheme:dark;
+}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font-family:var(--font-body);font-size:16px;line-height:1.6;
+  padding-block:20px 56px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+main{max-width:640px;margin:0 auto;display:flex;flex-direction:column;gap:16px;min-width:0}
+header{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+h1{font-size:1.6rem;line-height:1.25;margin:0;text-wrap:balance;font-weight:700}
+.lead{color:var(--muted);margin:6px 0 0}
+.langbtn{flex:none;border:1px solid var(--line);background:var(--surface);color:var(--fg);border-radius:8px;padding:6px 12px;font:inherit;font-size:.9rem;cursor:pointer}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:16px 18px;min-width:0}
+.card h2{font-size:1.02rem;margin:0 0 10px;font-weight:600;line-height:1.5}
+.facts{display:flex;gap:8px;flex-wrap:wrap;margin:0;padding:0;list-style:none}
+.facts li{background:var(--accent-soft);color:var(--fg);border-radius:999px;padding:3px 12px;font-size:.88rem}
+.roles{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media (max-width:420px){.roles{grid-template-columns:1fr}}
+.role{border:1.5px solid var(--line);background:var(--bg);color:var(--fg);border-radius:10px;padding:14px;font:inherit;text-align:start;cursor:pointer;min-width:0}
+.role b{display:block;font-weight:600}
+.role span{color:var(--muted);font-size:.88rem}
+.role[aria-pressed="true"]{border-color:var(--accent);background:var(--accent-soft)}
+.opts{display:flex;flex-direction:column;gap:8px}
+.opt{display:flex;gap:10px;align-items:flex-start;padding:9px 12px;border:1px solid var(--line);border-radius:8px;cursor:pointer;background:var(--bg)}
+.opt:has(input:checked){border-color:var(--accent);background:var(--accent-soft)}
+.opt input{margin-top:5px;accent-color:var(--accent);flex:none}
+textarea,input[type=text]{width:100%;font:inherit;color:var(--fg);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:10px 12px}
+textarea{min-height:84px;resize:vertical}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.qn{color:var(--muted);font-size:.85rem;margin-bottom:2px}
+.bar{height:6px;background:var(--line);border-radius:3px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--accent);transition:width .2s}
+.sticky{position:sticky;top:env(safe-area-inset-top,0px);background:var(--bg);padding:6px 0;z-index:5}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:10}
+.btn{border:0;border-radius:10px;padding:12px 18px;font:inherit;font-weight:600;cursor:pointer;background:var(--accent);color:var(--accent-fg);text-align:center;text-decoration:none;display:inline-block}
+.btn.alt{background:transparent;color:var(--fg);border:1px solid var(--line)}
+.row{display:flex;gap:10px;flex-wrap:wrap}
+.note{color:var(--muted);font-size:.88rem;margin:0}
+.warn{color:var(--warn)}
+pre{white-space:pre-wrap;word-break:break-word;background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:12px;font:inherit;font-size:.88rem;margin:0 0 12px;max-height:280px;overflow:auto}
+</style>
+
+<main id="app"></main>
+
+<script>
+(function(){
+  // Optional: put the collector's WhatsApp number here in international format without + (e.g. 249912345678).
+  var WA_NUMBER = "249994041263";
+
+  var UI = {
+    ar:{title:"استبيان توصيل الطرود",
+      lead:"نحاول فهم كيف يرسل التجار طرودهم ويستلمون أموالهم. لا نبيع شيئاً، وإجاباتك تُستخدم للبحث فقط.",
+      f1:"٥ دقائق",f2:"بدون اسم",f3:"كل الأسئلة اختيارية",
+      who:"من أنت؟",merchant:"تاجر / صاحب متجر",merchantSub:"أبيع عبر واتساب أو فيسبوك أو متجر",
+      courier:"مندوب توصيل",courierSub:"أوصّل الطرود للتجار",
+      sel:"اختر وحدة أو أكثر",one:"اختر إجابة واحدة",answered:"تمت الإجابة",of:"من",
+      textph:"اكتب هنا بكلماتك",submit:"إنهاء وعرض الإجابات",
+      resTitle:"شكراً لك. آخر خطوة",
+      resNote:"لم يُرسل شيء بعد. اضغط الزر لإرسال إجاباتك عبر واتساب، أو انسخها وأرسلها بأي طريقة.",
+      optName:"اسمك أو رقمك (اختياري)",
+      wa:"أرسل عبر واتساب",copy:"نسخ الإجابات",copied:"تم النسخ",back:"تعديل الإجابات",
+      lang:"English",pickRole:"اختر دورك للبدء",hdr:"استبيان توصيل الطرود",
+      roleLbl:"الدور",contact:"الاسم/الرقم"},
+    en:{title:"Wasl Delivery Survey",
+      lead:"We are trying to understand how sellers send Wasls and get their money. We are not selling anything, and answers are used for research only.",
+      f1:"5 minutes",f2:"No name needed",f3:"Every question optional",
+      who:"Who are you?",merchant:"Merchant / shop owner",merchantSub:"I sell on WhatsApp, Facebook or in a shop",
+      courier:"Delivery rider",courierSub:"I carry Wasls for sellers",
+      sel:"Choose one or more",one:"Choose one",answered:"answered",of:"of",
+      textph:"Write in your own words",submit:"Finish and show my answers",
+      resTitle:"Thank you. One last step",
+      resNote:"Nothing has been sent yet. Tap the button to send your answers on WhatsApp, or copy them and send them any way you like.",
+      optName:"Your name or number (optional)",
+      wa:"Send on WhatsApp",copy:"Copy answers",copied:"Copied",back:"Edit answers",
+      lang:"العربية",pickRole:"Pick your role to start",hdr:"Wasl Delivery Survey",
+      roleLbl:"Role",contact:"Name/number"}
+  };
+
+  function o(ar,en){return {ar:ar,en:en};}
+  function ox(ar,en){return {ar:ar,en:en,x:true};}
+  var Q = {
+    merchant:[
+      {id:"m1",t:"multi",q:o("أين تبيع منتجاتك؟","Where do you sell?"),xph:o("اذكر أين تبيع","Say where you sell"),
+        o:[o("واتساب","WhatsApp"),o("فيسبوك","Facebook"),o("انستغرام","Instagram"),o("محل أو دكان","A shop"),ox("مكان آخر","Somewhere else")]},
+      {id:"m2",t:"single",q:o("كم طرداً ترسل في الأسبوع عادةً؟","How many Wasls do you send in a normal week?"),
+        o:[o("أقل من ٥","Fewer than 5"),o("من ٥ إلى ٢٠","5 to 20"),o("من ٢١ إلى ٥٠","21 to 50"),o("أكثر من ٥٠","More than 50")]},
+      {id:"m3",t:"single",q:o("من يوصّل طرودك غالباً؟","Who usually delivers your Wasls?"),
+        o:[o("مندوب خاص بي","My own rider"),o("أي مندوب متاح وقتها","Whichever rider is free"),o("الزبون يرتب التوصيل","The customer arranges it"),o("خليط من ذلك","A mix")]},
+      {id:"m4",t:"single",q:o("هل يوجد سجل بالطرود التي أرسلتها؟","Is there a record of the Wasls you sent?"),
+        o:[o("نعم، دفتر أو ورقة","Yes, a notebook or paper"),o("نعم، جدول أو تطبيق","Yes, a sheet or app"),o("فقط في رسائل الواتساب","Only in WhatsApp chats"),o("لا يوجد","No record")]},
+      {id:"m5",t:"single",q:o("كيف تعرف أن الزبون استلم الطرد؟","How do you know the customer received the Wasl?"),
+        o:[o("الزبون يخبرني","The customer tells me"),o("المندوب يخبرني","The rider tells me"),o("صورة أو إيصال","A photo or receipt"),o("لا توجد طريقة للتأكد","No way to be sure")]},
+      {id:"m6",t:"multi",q:o("خلال آخر ٣ أشهر، ماذا حدث؟","In the last 3 months, what happened?"),
+        o:[o("تأخر طرد","A Wasl was late"),o("تلف طرد","A Wasl was damaged"),o("ضاع طرد","A Wasl was lost"),o("وصل لشخص خطأ","Went to the wrong person"),o("الزبون أنكر الاستلام","Customer denied receiving it"),o("احتيال","Fraud"),o("لم يحدث شيء من هذا","None of these")]},
+      {id:"m7",t:"single",q:o("كم من طلباتك تُدفع نقداً عند الاستلام؟","How many of your orders are paid in cash on delivery?"),
+        o:[o("لا شيء","None"),o("أقل من الربع","Under a quarter"),o("بين الربع والثلاثة أرباع","Between a quarter and three quarters"),o("أكثر من ثلاثة أرباع","More than three quarters")]},
+      {id:"m8",t:"single",q:o("هل تأخر المبلغ أو نقص أو ضاع من المندوب؟","Has money from a rider been late, short or lost?"),
+        o:[o("لم يحدث أبداً","Never"),o("مرة واحدة","Once"),o("عدة مرات","A few times"),o("كثيراً","Often")]},
+      {id:"m9",t:"single",q:o("متى يصلك المبلغ عادةً؟","When does the cash usually reach you?"),
+        o:[o("في نفس اليوم","Same day"),o("خلال ١ إلى ٣ أيام","Within 1 to 3 days"),o("أسبوع أو أكثر","A week or more"),o("يختلف كثيراً","It varies a lot")]},
+      {id:"mpay",t:"multi",q:o("هل تستخدم خدمات دفع إلكتروني؟ اختر كل ما تستخدمه","Do you use electronic payment services? Choose all you use"),xph:o("اذكر اسم البنك أو الخدمة","Name the bank or service"),
+        o:[o("نقداً فقط","Cash only"),o("بنكك","Bankak"),o("فوري","Fawry"),o("أوكاش","OCash"),ox("تطبيق بنك آخر","Another bank's app"),ox("خدمة دفع أخرى","Another payment service")]},
+      {id:"m10",t:"text",q:o("اذكر آخر مشكلة حصلت في توصيل أو في تحصيل مبلغ. ماذا حدث وكم خسرت؟","Describe the last delivery or cash problem. What happened and what did it cost you?")},
+      {id:"m11",t:"text",q:o("ما الذي سيجعل التوصيل أسهل لك؟","What would make delivery easier for you?")}
+    ],
+    courier:[
+      {id:"c1",t:"single",q:o("منذ متى تعمل في التوصيل؟","How long have you worked as a rider?"),
+        o:[o("أقل من سنة","Under 1 year"),o("من ١ إلى ٣ سنوات","1 to 3 years"),o("أكثر من ٣ سنوات","More than 3 years")]},
+      {id:"c2",t:"multi",q:o("كيف تحصل على طرود للتوصيل؟","How do you get Wasls to deliver?"),
+        o:[o("تجار أعمل معهم دائماً","Regular merchants"),o("اتصال أو رسالة واتساب","A call or WhatsApp message"),o("أنتظر في مكان معين","I wait at a spot"),o("تطبيق أو منصة","An app or platform")]},
+      {id:"c3",t:"single",q:o("كم طرداً توصّل في اليوم؟","How many Wasls do you deliver per day?"),
+        o:[o("من ١ إلى ٥","1 to 5"),o("من ٦ إلى ١٥","6 to 15"),o("أكثر من ١٥","More than 15")]},
+      {id:"c4",t:"multi",q:o("ماذا يعطيك التاجر مع الطرد؟","What does the merchant give you with the Wasl?"),
+        o:[o("العنوان","The address"),o("رقم الزبون","The customer's number"),o("السعر المطلوب","The amount to collect"),o("محتوى الطرد","What is inside"),o("لا شيء مكتوب","Nothing in writing")]},
+      {id:"c5",t:"single",q:o("هل يوجد سجل بأنك استلمت الطرد وسلّمته؟","Is there any record that you took and delivered the Wasl?"),
+        o:[o("نعم، مكتوب","Yes, written down"),o("فقط رسالة واتساب","Only a WhatsApp message"),o("لا يوجد","No record")]},
+      {id:"c6",t:"single",q:o("كيف تثبت أنك سلّمت الطرد؟","How do you prove you delivered it?"),
+        o:[o("صورة","A photo"),o("توقيع أو إيصال","A signature or receipt"),o("رسالة من الزبون","A message from the customer"),o("لا أستطيع إثباته","I cannot prove it")]},
+      {id:"c7",t:"multi",q:o("خلال آخر ٣ أشهر، ماذا حدث؟","In the last 3 months, what happened?"),
+        o:[o("الزبون رفض الطرد","Customer refused the Wasl"),o("الزبون لم يرد","Customer did not answer"),o("اتُّهمت بضياع طرد","I was blamed for a lost Wasl"),o("خلاف على المبلغ","A dispute about the amount"),o("تأخر دفع أجرتي","My pay came late"),o("لم يحدث شيء من هذا","None of these")]},
+      {id:"c8",t:"single",q:o("هل تستلم نقداً من الزبائن نيابةً عن التجار؟","Do you collect cash from customers for merchants?"),
+        o:[o("أبداً","Never"),o("أحياناً","Sometimes"),o("غالباً","Often"),o("دائماً","Always")]},
+      {id:"c9",t:"single",q:o("كيف تسجّل المبالغ التي تسلّمها للتاجر؟","How do you record the cash you hand to the merchant?"),
+        o:[o("أكتبها في دفتر","I write it down"),o("رسالة واتساب","A WhatsApp message"),o("لا أسجّلها","I do not record it")]},
+      {id:"c10",t:"text",q:o("اذكر آخر مشكلة حصلت معك في طرد أو مبلغ. ماذا حدث وكيف انتهت؟","Describe the last problem with a Wasl or cash. What happened and how did it end?")},
+      {id:"c11",t:"text",q:o("ما الذي سيجعل عملك أسهل؟","What would make your work easier?")}
+    ]
+  };
+
+  var state = {lang:"ar", role:null, ans:{}, contact:"", done:false};
+  var app = document.getElementById("app");
+
+  function el(tag, attrs, kids){
+    var n = document.createElement(tag);
+    if(attrs){ for(var k in attrs){
+      if(k==="text") n.textContent = attrs[k];
+      else if(k==="class") n.className = attrs[k];
+      else if(k.indexOf("on")===0) n.addEventListener(k.slice(2), attrs[k]);
+      else n.setAttribute(k, attrs[k]);
+    }}
+    (kids||[]).forEach(function(c){ if(c) n.appendChild(c); });
+    return n;
+  }
+  function t(k){ return UI[state.lang][k]; }
+  function answeredCount(){
+    var qs = Q[state.role]||[], c = 0;
+    qs.forEach(function(q){
+      var a = state.ans[q.id];
+      if(q.t==="multi" ? (a && a.length) : (a!==undefined && a!=="" && a!==null)) c++;
+    });
+    return c;
+  }
+  function updateBar(){
+    var b = document.getElementById("barfill"), l = document.getElementById("barlbl");
+    if(!b) return;
+    var n = answeredCount(), tot = Q[state.role].length;
+    b.style.width = (100*n/tot)+"%";
+    l.textContent = n+" "+t("of")+" "+tot+" "+t("answered");
+  }
+
+  function render(){
+    var ar = state.lang==="ar";
+    document.documentElement.lang = state.lang;
+    document.documentElement.dir = ar ? "rtl" : "ltr";
+    document.title = t("title");
+    app.textContent = "";
+
+    app.appendChild(el("header",null,[
+      el("div",null,[ el("h1",{text:t("hdr")}), el("p",{class:"lead",text:t("lead")}) ]),
+      el("button",{class:"langbtn",type:"button",text:t("lang"),onclick:function(){
+        state.lang = ar ? "en" : "ar"; render();
+      }})
+    ]));
+    app.appendChild(el("ul",{class:"facts"},[
+      el("li",{text:t("f1")}), el("li",{text:t("f2")}), el("li",{text:t("f3")})
+    ]));
+
+    var roleCard = el("section",{class:"card"},[ el("h2",{text:t("who")}) ]);
+    var roles = el("div",{class:"roles"});
+    ["merchant","courier"].forEach(function(r){
+      roles.appendChild(el("button",{class:"role",type:"button","aria-pressed":String(state.role===r),onclick:function(){
+        if(state.role!==r){ state.role = r; state.ans = {}; }
+        state.done = false; render();
+      }},[ el("b",{text:t(r)}), el("span",{text:t(r+"Sub")}) ]));
+    });
+    roleCard.appendChild(roles);
+    app.appendChild(roleCard);
+
+    if(!state.role){
+      app.appendChild(el("p",{class:"note",text:t("pickRole")}));
+      return;
+    }
+    if(state.done){ renderResult(); return; }
+
+    var tot = Q[state.role].length;
+    app.appendChild(el("div",{class:"sticky"},[
+      el("div",{class:"bar"},[ el("i",{id:"barfill"}) ]),
+      el("p",{class:"note",id:"barlbl"})
+    ]));
+
+    Q[state.role].forEach(function(q, i){
+      var card = el("section",{class:"card"},[
+        el("div",{class:"qn",text:(i+1)+" / "+tot+(q.t==="text"?"":"  ·  "+(q.t==="multi"?t("sel"):t("one")))}),
+        el("h2",{text:q.q[state.lang]})
+      ]);
+      if(q.t==="text"){
+        var ta = el("textarea",{id:"in-"+q.id,placeholder:t("textph")});
+        ta.value = state.ans[q.id]||"";
+        ta.addEventListener("input",function(){ state.ans[q.id] = ta.value.trim(); updateBar(); });
+        card.appendChild(ta);
+      } else {
+        var wrap = el("div",{class:"opts"});
+        q.o.forEach(function(op, j){
+          var id = "in-"+q.id+"-"+j;
+          var inp = el("input",{type:q.t==="multi"?"checkbox":"radio",name:q.id,id:id});
+          var cur = state.ans[q.id];
+          inp.checked = q.t==="multi" ? !!(cur && cur.indexOf(j)>-1) : cur===j;
+          inp.addEventListener("change",function(){
+            if(q.t==="multi"){
+              var arr = state.ans[q.id]||[]; var p = arr.indexOf(j);
+              if(inp.checked && p<0) arr.push(j); if(!inp.checked && p>-1) arr.splice(p,1);
+              state.ans[q.id] = arr;
+            } else { state.ans[q.id] = j; }
+            updateBar();
+          });
+          wrap.appendChild(el("label",{class:"opt","for":id},[ inp, el("span",{text:op[state.lang]}) ]));
+        });
+        card.appendChild(wrap);
+        var xIdx = [];
+        q.o.forEach(function(op, j){ if(op.x) xIdx.push(j); });
+        if(xIdx.length){
+          var xin = el("input",{type:"text",id:"in-"+q.id+"-x",placeholder:q.xph?q.xph[state.lang]:t("textph")});
+          xin.value = state.ans[q.id+"_x"]||"";
+          xin.addEventListener("input",function(){ state.ans[q.id+"_x"] = xin.value.trim(); });
+          var showX = function(){
+            var a = state.ans[q.id]||[];
+            xin.hidden = !xIdx.some(function(j){ return a.indexOf(j)>-1; });
+          };
+          wrap.addEventListener("change", showX);
+          showX();
+          card.appendChild(el("div",{style:"height:8px"}));
+          card.appendChild(xin);
+        }
+      }
+      app.appendChild(card);
+    });
+
+    app.appendChild(el("button",{class:"btn",type:"button",text:t("submit"),onclick:function(){
+      state.done = true; render(); window.scrollTo(0,0);
+    }}));
+    updateBar();
+  }
+
+  function buildText(){
+    var L = state.lang, lines = [];
+    lines.push(UI[L].hdr);
+    lines.push(UI[L].roleLbl+": "+UI[L][state.role]);
+    if(state.contact) lines.push(UI[L].contact+": "+state.contact);
+    lines.push("");
+    Q[state.role].forEach(function(q,i){
+      var a = state.ans[q.id], s = "";
+      if(q.t==="text") s = a||"";
+      else if(q.t==="multi") s = (a||[]).map(function(j){
+        var x = (q.o[j].x && state.ans[q.id+"_x"]) ? " ("+state.ans[q.id+"_x"]+")" : "";
+        return q.o[j][L]+x;
+      }).join("، ");
+      else if(a!==undefined) s = q.o[a][L];
+      lines.push((i+1)+". "+q.q[L]+"\n   → "+(s||"—"));
+    });
+    return lines.join("\n");
+  }
+
+  function renderResult(){
+    var txt = buildText();
+    var card = el("section",{class:"card"},[
+      el("h2",{text:t("resTitle")}),
+      el("p",{class:"note",text:t("resNote")}),
+    ]);
+    var name = el("input",{type:"text",id:"contact",placeholder:t("optName")});
+    name.value = state.contact;
+    var pre = el("pre",{id:"summary",text:txt});
+    name.addEventListener("input",function(){ state.contact = name.value.trim(); pre.textContent = buildText(); link.href = waHref(); });
+    var base = WA_NUMBER ? "https://wa.me/"+WA_NUMBER+"?text=" : "https://wa.me/?text=";
+    function waHref(){ return base+encodeURIComponent(pre.textContent); }
+    var link = el("a",{class:"btn",target:"_blank",rel:"noopener",text:t("wa"),href:waHref()});
+    var copyBtn = el("button",{class:"btn alt",type:"button",text:t("copy"),onclick:function(){
+      function ok(){ copyBtn.textContent = t("copied"); }
+      function sel(){
+        var r = document.createRange(); r.selectNodeContents(pre);
+        var s = window.getSelection(); s.removeAllRanges(); s.addRange(r); ok();
+      }
+      try{ navigator.clipboard.writeText(pre.textContent).then(ok, sel); }catch(e){ sel(); }
+    }});
+    var backBtn = el("button",{class:"btn alt",type:"button",text:t("back"),onclick:function(){ state.done=false; render(); }});
+    card.appendChild(name);
+    card.appendChild(el("div",{style:"height:12px"}));
+    card.appendChild(pre);
+    card.appendChild(el("div",{class:"row"},[link, copyBtn, backBtn]));
+    app.appendChild(card);
+  }
+
+  render();
+})();
+</script>
+
+</body></html>
